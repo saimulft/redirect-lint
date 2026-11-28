@@ -1,16 +1,45 @@
-# redirect-lint
+<h1 align="center">redirect-lint</h1>
 
-A redirect chain checker: validate and flatten redirect rules before you ship them.
+<p align="center">
+  A redirect chain checker: validate and flatten redirect rules before you ship them.
+</p>
 
-[![npm version](https://img.shields.io/npm/v/redirect-lint)](https://www.npmjs.com/package/redirect-lint)
-[![license](https://img.shields.io/npm/l/redirect-lint)](https://www.npmjs.com/package/redirect-lint)
-[![node version](https://img.shields.io/node/v/redirect-lint)](https://www.npmjs.com/package/redirect-lint)
+<p align="center">
+  <a href="https://www.npmjs.com/package/redirect-lint"><img alt="npm version" src="https://img.shields.io/npm/v/redirect-lint" /></a>
+  <a href="https://www.npmjs.com/package/redirect-lint"><img alt="license" src="https://img.shields.io/npm/l/redirect-lint" /></a>
+  <a href="https://www.npmjs.com/package/redirect-lint"><img alt="node version" src="https://img.shields.io/node/v/redirect-lint" /></a>
+</p>
 
-Guide, examples and FAQ: https://oss.saimulislam.com/redirect-lint/
+<p align="center">
+  <a href="https://oss.saimulislam.com/redirect-lint/">Guide, examples and FAQ</a> ·
+  <a href="https://www.npmjs.com/package/redirect-lint">npm</a> ·
+  <a href="https://github.com/saimulft/redirect-lint">GitHub</a> ·
+  <a href="https://github.com/saimulft/redirect-lint/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <a href="https://oss.saimulislam.com/redirect-lint/">
+  <img alt="A _redirects file before and after redirect-lint --flatten: on the left the 10 rules with the chain, loop, clash and shadowed lines marked, on the right 8 rules with one hop each" src="https://oss.saimulislam.com/shots/redirect-lint/flatten.webp" width="880" />
+  </a>
+</p>
+
+<p align="center">
+  <b>Every chain becomes one hop.</b> The lines the lint reported are marked on the left. --flatten writes the file on the right: one hop per old URL, most specific rule first, the loop left out.
+</p>
 
 Extracted from [Sitessa](https://sitessa.com), a headless CMS, where it validates redirect rules and CSV imports.
 
 redirect-lint reads a redirect list (a Netlify or Cloudflare Pages `_redirects` file, a CSV including a WordPress Redirection export, or a JSON array) and checks the whole set: loops, chains, duplicates, rules that an earlier rule hides, and redirects that shadow pages you actually have. It can also collapse chains into one hop and write the result back out in any of the three formats. Netlify's `@netlify/redirect-parser` parses rules but doesn't check a rule set for loops, chains or clashes; that is the part this package does. It has no dependencies.
+
+## See it work
+
+### What it found
+
+Each problem with its line number and what the host will actually do.
+
+<img alt="redirect-lint in a terminal: 1 error, a loop between /team and /about/team, and 8 warnings for chains, clashes with live pages, a shadowed rule and unsupported rules" src="https://oss.saimulislam.com/shots/redirect-lint/lint.webp" width="880" />
+
+More examples and the FAQ are on the [guide](https://oss.saimulislam.com/redirect-lint/).
 
 ## Install
 
